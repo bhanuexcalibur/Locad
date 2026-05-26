@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Locad &times; Bhanu Kumar &middot; Proof of Work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --bg:     #f5f2ec;
+  --bg2:    #ede9e1;
+  --bg3:    #e4dfd5;
+  --ink:    #1a1714;
+  --ink2:   #4a4540;
+  --ink3:   #9a948c;
+  --loc:    #e84c1e;
+  --loc-d:  #c43b13;
+  --loc-bg: rgba(232,76,30,0.08);
+  --loc-gl: rgba(232,76,30,0.15);
+  --grn:    #1a6b3c;
+  --grn-bg: rgba(26,107,60,0.08);
+  --grn-t:  #22894e;
+  --bdr:    rgba(26,23,20,0.1);
+  --bmd:    rgba(26,23,20,0.18);
+  --blg:    rgba(26,23,20,0.3);
+}
+
+html{scroll-behavior:smooth;scroll-padding-top:64px;}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:16px;line-height:1.72;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* reading bar */
+.rbar{position:fixed;top:0;left:0;height:3px;background:var(--loc);z-index:600;width:0%;transition:width .1s linear;}
+
+/* NAV */
+.nav{
+  position:sticky;top:0;z-index:200;
+  background:rgba(245,242,236,0.94);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--bdr);padding:0 5vw;
+}
+.nav-i{
+  max-width:1180px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  height:60px;gap:16px;
+}
+.nav-logo{
+  font-family:'Space Mono',monospace;font-size:11px;
+  letter-spacing:0.04em;color:var(--ink);white-space:nowrap;flex-shrink:0;
+}
+.nav-logo .x{color:var(--ink3);margin:0 7px;}
+.nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.np{
+  font-size:11.5px;font-weight:600;padding:6px 15px;
+  border-radius:100px;border:1.5px solid var(--bdr);
+  color:var(--ink2);background:transparent;
+  text-decoration:none;transition:all .14s;white-space:nowrap;
+  letter-spacing:0.01em;
+}
+.np:hover{border-color:var(--bmd);color:var(--ink);background:var(--bg2);}
+.np.cta{background:var(--loc);border-color:var(--loc);color:#fff;font-weight:700;}
+.np.cta:hover{background:var(--loc-d);border-color:var(--loc-d);}
+
+.hbg{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;flex-shrink:0;}
+.hbg span{display:block;width:22px;height:1.5px;background:var(--ink);border-radius:2px;transition:transform .3s,opacity .3s;}
+.hbg.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+.hbg.open span:nth-child(2){opacity:0;}
+.hbg.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+
+.mob-menu{
+  display:none;position:fixed;inset:0;top:60px;
+  background:var(--bg);z-index:190;
+  flex-direction:column;padding:32px 5vw;
+  border-top:1px solid var(--bdr);
+}
+.mob-menu.open{display:flex;}
+.mob-menu a{
+  display:block;font-size:21px;font-weight:700;
+  font-family:'Playfair Display',Georgia,serif;
+  color:var(--ink);text-decoration:none;
+  padding:18px 0;border-bottom:1px solid var(--bdr);
+}
+.mob-menu a.cta-m{color:var(--loc);border-bottom:none;}
+
+@media(max-width:780px){.nav-links{display:none;}.hbg{display:flex;}}
+
+/* LAYOUT */
+.wrap{max-width:1180px;margin:0 auto;padding:0 5vw;}
+section{padding:88px 0;border-bottom:1px solid var(--bdr);}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease;}
+.reveal.in{opacity:1;transform:none;}
+
+/* COVER */
+.cover{
+  padding:96px 5vw 80px;max-width:1180px;margin:0 auto;
+  position:relative;overflow:hidden;
+  border-bottom:1px solid var(--bdr);
+}
+.cover-deco{
+  position:absolute;top:-80px;right:-60px;
+  width:520px;height:520px;
+  background:radial-gradient(circle,var(--loc-gl) 0%,transparent 65%);
+  pointer-events:none;
+}
+.cover-deco2{
+  position:absolute;bottom:-120px;left:20%;
+  width:360px;height:360px;
+  background:radial-gradient(circle,rgba(26,107,60,0.07) 0%,transparent 65%);
+  pointer-events:none;
+}
+
+.c-eyebrow{
+  font-family:'Space Mono',monospace;font-size:10.5px;
+  letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--ink3);margin-bottom:32px;display:block;
+}
+.c-title{
+  font-family:'Playfair Display',Georgia,serif;
+  font-size:clamp(46px,8vw,96px);
+  font-weight:900;line-height:0.94;letter-spacing:-0.025em;
+  color:var(--ink);margin-bottom:28px;position:relative;z-index:1;
+}
+.c-title .accent{color:var(--loc);}
+.c-title .ghost{
+  color:transparent;
+  -webkit-text-stroke:1.5px rgba(26,23,20,0.18);
+}
+.c-sub{
+  font-size:clamp(15px,1.8vw,18px);color:var(--ink2);
+  line-height:1.78;max-width:580px;margin-bottom:40px;
+  font-weight:400;position:relative;z-index:1;
+}
+.c-sub strong{color:var(--ink);font-weight:600;}
+
+.c-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1.5px solid var(--loc);color:var(--loc);
+  font-family:'Space Mono',monospace;
+  font-size:clamp(10px,1.3vw,12px);font-weight:700;
+  letter-spacing:0.09em;padding:8px 18px;text-transform:uppercase;
+  border-radius:4px;margin-bottom:56px;position:relative;z-index:1;
+}
+.c-badge-dot{
+  width:6px;height:6px;border-radius:50%;background:var(--loc);
+  animation:pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(.8);}}
+
+.c-meta{
+  display:flex;flex-wrap:wrap;gap:32px;position:relative;z-index:1;
+}
+.c-stat{border-left:2px solid var(--bdr);padding-left:20px;}
+.c-stat-n{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(24px,3.5vw,38px);font-weight:700;
+  color:var(--ink);line-height:1;margin-bottom:4px;
+}
+.c-stat-n .s-col{color:var(--loc);}
+.c-stat-l{font-size:12px;color:var(--ink3);letter-spacing:0.03em;font-weight:500;}
+
+/* SECTION EYEBROW */
+.sec-ey{margin-bottom:52px;}
+.sec-num{
+  font-family:'Space Mono',monospace;font-size:10px;
+  letter-spacing:0.16em;text-transform:uppercase;color:var(--ink3);
+  display:block;margin-bottom:10px;
+}
+.sec-nm{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(30px,4.5vw,50px);
+  font-weight:700;line-height:1.05;
+  letter-spacing:-0.02em;color:var(--ink);
+}
+.sec-nm .a{color:var(--loc);}
+
+/* DIVIDER LINE */
+.divl{width:40px;height:2px;background:var(--loc);margin-top:16px;}
+
+/* ---- PART 01: AUDIT ---- */
+.audit-tabs{display:flex;gap:0;border:1.5px solid var(--bdr);border-radius:8px;overflow:hidden;margin-bottom:40px;flex-wrap:wrap;}
+.tbtn{
+  flex:1;padding:14px 18px;background:transparent;
+  border:none;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:13px;font-weight:600;color:var(--ink2);
+  transition:all .15s;border-right:1px solid var(--bdr);
+  text-align:center;min-width:120px;
+}
+.tbtn:last-child{border-right:none;}
+.tbtn.on{background:var(--loc);color:#fff;}
+.tbtn:hover:not(.on){background:var(--bg2);}
+
+.apanel{display:none;}
+.apanel.on{display:block;}
+
+.audit-card{
+  background:var(--bg2);border:1.5px solid var(--bdr);
+  border-radius:12px;padding:36px;
+}
+.audit-row{
+  display:grid;grid-template-columns:1fr 1fr;gap:28px;
+  margin-bottom:28px;
+}
+.audit-row:last-child{margin-bottom:0;}
+@media(max-width:680px){.audit-row{grid-template-columns:1fr;}}
+
+.abox{
+  background:var(--bg);border:1.5px solid var(--bdr);
+  border-radius:10px;padding:24px;
+}
+.abox-label{
+  font-family:'Space Mono',monospace;font-size:10px;
+  letter-spacing:0.13em;text-transform:uppercase;
+  margin-bottom:14px;display:flex;align-items:center;gap:8px;
+}
+.abox-label .dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.dot-red{background:#d64a3a;}
+.dot-grn{background:var(--grn);}
+.dot-loc{background:var(--loc);}
+.abox h4{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:8px;line-height:1.4;}
+.abox p{font-size:13.5px;color:var(--ink2);line-height:1.68;}
+.abox-fix{
+  background:var(--loc-bg);border:1.5px solid rgba(232,76,30,0.2);
+  border-radius:10px;padding:24px;
+}
+.abox-fix .abox-label{color:var(--loc);}
+.abox-fix h4{color:var(--ink);}
+.abox-grn{
+  background:var(--grn-bg);border:1.5px solid rgba(26,107,60,0.2);
+  border-radius:10px;padding:24px;
+}
+.abox-grn .abox-label{color:var(--grn);}
+
+.verdict-bar{
+  display:flex;align-items:flex-start;gap:16px;
+  border-top:1px solid var(--bdr);padding-top:24px;margin-top:24px;
+}
+.verdict-icon{
+  width:36px;height:36px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;font-size:16px;
+}
+.vi-loc{background:var(--loc-bg);color:var(--loc);}
+.verdict-bar p{font-size:13.5px;color:var(--ink2);line-height:1.7;}
+.verdict-bar strong{color:var(--ink);}
+
+/* ---- PART 02: GTM BRIEF ---- */
+.gtm-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+@media(max-width:720px){.gtm-grid{grid-template-columns:1fr;}}
+
+.gtm-card{
+  background:var(--bg2);border:1.5px solid var(--bdr);
+  border-radius:12px;padding:28px;
+}
+.gtm-card h3{
+  font-family:'Playfair Display',serif;
+  font-size:20px;font-weight:700;margin-bottom:12px;
+  color:var(--ink);line-height:1.25;
+}
+.gtm-card p{font-size:14px;color:var(--ink2);line-height:1.72;}
+.gtm-card ul{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:8px;}
+.gtm-card ul li{
+  font-size:13.5px;color:var(--ink2);
+  display:flex;align-items:flex-start;gap:10px;line-height:1.6;
+}
+.gtm-card ul li::before{
+  content:'';width:5px;height:5px;border-radius:50%;
+  background:var(--loc);flex-shrink:0;margin-top:8px;
+}
+.gtm-full{grid-column:1/-1;}
+.gtm-tag{
+  display:inline-block;font-family:'Space Mono',monospace;
+  font-size:9.5px;letter-spacing:0.12em;text-transform:uppercase;
+  background:var(--loc-bg);color:var(--loc);
+  border:1px solid rgba(232,76,30,0.2);
+  border-radius:4px;padding:4px 10px;margin-bottom:14px;
+}
+.gtm-tag-grn{background:var(--grn-bg);color:var(--grn);border-color:rgba(26,107,60,0.2);}
+
+.metrics-row{display:flex;flex-wrap:wrap;gap:20px;margin-top:20px;}
+.met{
+  flex:1;min-width:140px;
+  background:var(--bg);border:1.5px solid var(--bdr);
+  border-radius:8px;padding:18px 20px;
+}
+.met-n{
+  font-family:'Playfair Display',serif;
+  font-size:28px;font-weight:700;color:var(--ink);
+  line-height:1;margin-bottom:4px;
+}
+.met-n .su{color:var(--loc);}
+.met-l{font-size:12px;color:var(--ink3);font-weight:500;}
+
+/* ---- PART 03: PERSONA SWITCHER ---- */
+.persona-tabs{display:flex;flex-direction:column;gap:12px;margin-bottom:32px;}
+.ptab{
+  background:var(--bg2);border:1.5px solid var(--bdr);
+  border-radius:10px;padding:18px 22px;cursor:pointer;
+  transition:all .15s;
+}
+.ptab.on{background:var(--ink);border-color:var(--ink);}
+.ptab-name{font-size:14px;font-weight:700;color:var(--ink);transition:color .15s;}
+.ptab.on .ptab-name{color:var(--bg);}
+.ptab-role{font-size:12px;color:var(--ink3);margin-top:2px;transition:color .15s;}
+.ptab.on .ptab-role{color:rgba(245,242,236,0.6);}
+
+.p-layout{display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:start;}
+@media(max-width:720px){.p-layout{grid-template-columns:1fr;}}
+
+.p-output{display:none;}
+.p-output.on{display:block;}
+.p-prompt{
+  background:var(--bg2);border:1.5px dashed var(--bdr);
+  border-radius:12px;padding:36px;text-align:center;
+  color:var(--ink3);font-size:14px;
+}
+.p-tag{
+  font-family:'Space Mono',monospace;font-size:10px;
+  letter-spacing:0.13em;text-transform:uppercase;
+  color:var(--ink3);margin-bottom:16px;display:block;
+}
+.p-hed{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(20px,2.8vw,28px);font-weight:700;
+  color:var(--ink);line-height:1.25;margin-bottom:16px;
+}
+.p-body{
+  font-size:14.5px;color:var(--ink2);line-height:1.78;
+  background:var(--bg2);border:1.5px solid var(--bdr);
+  border-radius:12px;padding:28px;
+}
+.p-body strong{color:var(--ink);font-weight:600;}
+
+/* ---- PART 04: COPY ---- */
+.cex{
+  background:var(--bg2);border:1.5px solid var(--bdr);
+  border-radius:12px;overflow:hidden;margin-bottom:20px;
+}
+.cex:last-child{margin-bottom:0;}
+.cex-top{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:16px 24px;
+  border-bottom:1px solid var(--bdr);flex-wrap:wrap;
+}
+.cex-ch{
+  font-family:'Space Mono',monospace;font-size:10px;
+  letter-spacing:0.1em;text-transform:uppercase;color:var(--ink3);
+}
+.cbadge{
+  font-size:10.5px;font-weight:700;font-family:'Space Mono',monospace;
+  letter-spacing:0.08em;text-transform:uppercase;
+  padding:4px 10px;border-radius:4px;white-space:nowrap;
+}
+.cbadge.web{background:var(--loc-bg);color:var(--loc);}
+.cbadge.gtm{background:var(--grn-bg);color:var(--grn);}
+.cbadge.sales{background:rgba(26,23,20,0.07);color:var(--ink2);}
+
+.cex-body{padding:28px 24px;}
+.ched{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--ink);margin-bottom:12px;line-height:1.3;}
+.ctxt{font-size:14.5px;color:var(--ink2);line-height:1.78;margin-bottom:16px;}
+.cwhy{
+  background:var(--bg);border-left:3px solid var(--loc);
+  border-radius:0 8px 8px 0;padding:16px 20px;
+  font-size:13.5px;color:var(--ink2);line-height:1.7;
+}
+.cwhy strong{color:var(--ink);}
+
+/* ---- OTHER WORK ---- */
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;}
+.wcard{
+  background:var(--bg2);border:1.5px solid var(--bdr);
+  border-radius:12px;padding:24px;text-decoration:none;
+  transition:all .15s;display:flex;flex-direction:column;gap:8px;
+}
+.wcard:hover{border-color:var(--bmd);background:var(--bg3);transform:translateY(-2px);}
+.wcard-tag{
+  font-family:'Space Mono',monospace;font-size:9.5px;
+  letter-spacing:0.12em;text-transform:uppercase;color:var(--ink3);
+}
+.wcard h4{font-size:15px;font-weight:700;color:var(--ink);}
+.wcard p{font-size:13px;color:var(--ink2);line-height:1.65;flex:1;}
+.warr{font-size:18px;color:var(--loc);font-weight:700;}
+
+/* SIGNATURE */
+.sig{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:32px;flex-wrap:wrap;
+  padding:64px 0;
+}
+.sig-name{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(32px,5vw,52px);
+  font-weight:900;letter-spacing:-0.025em;color:var(--ink);
+  line-height:1;
+}
+.sig-name span{color:var(--loc);}
+.sig-det{margin-top:12px;font-size:14px;color:var(--ink2);}
+.sig-det a{color:var(--ink2);text-decoration:underline;text-underline-offset:3px;}
+.sig-det a:hover{color:var(--loc);}
+.sig-btns{display:flex;gap:12px;flex-wrap:wrap;}
+.sbtn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 24px;border-radius:8px;
+  font-weight:700;font-size:14px;text-decoration:none;transition:all .15s;
+}
+.sbtn.pri{background:var(--loc);color:#fff;}
+.sbtn.pri:hover{background:var(--loc-d);}
+.sbtn.ghost{border:1.5px solid var(--bmd);color:var(--ink);}
+.sbtn.ghost:hover{background:var(--bg2);}
+</style>
+</head>
+<body>
+
+<div class="rbar" id="rbar"></div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-i">
+    <div class="nav-logo">Bhanu Kumar <span class="x">&#215;</span> Locad</div>
+    <div class="nav-links">
+      <a href="#audit" class="np">Messaging Audit</a>
+      <a href="#gtm" class="np">GTM Brief</a>
+      <a href="#personas" class="np">Buyer Messaging</a>
+      <a href="#copy" class="np">Copy Work</a>
+      <a href="#work" class="np">Other Work</a>
+      <a href="mailto:bhanukumar0902@gmail.com" class="np cta">Get in touch</a>
+    </div>
+    <button class="hbg" id="hbg" onclick="toggleMob()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mob-menu" id="mob">
+  <a href="#audit" onclick="closeMob()">Messaging Audit</a>
+  <a href="#gtm" onclick="closeMob()">GTM Brief</a>
+  <a href="#personas" onclick="closeMob()">Buyer Messaging</a>
+  <a href="#copy" onclick="closeMob()">Copy Work</a>
+  <a href="#work" onclick="closeMob()">Other Work</a>
+  <a href="mailto:bhanukumar0902@gmail.com" onclick="closeMob()" class="cta-m">Get in touch &rarr;</a>
+</div>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-deco"></div>
+  <div class="cover-deco2"></div>
+
+  <span class="c-eyebrow">Proof of Work &middot; Product Marketing &middot; Locad</span>
+
+  <h1 class="c-title">
+    Ship<span class="accent">.</span><br>
+    Scale<span class="accent">.</span><br>
+    <span class="ghost">Tell the</span><br>
+    <span class="accent">Story.</span>
+  </h1>
+
+  <p class="c-sub">
+    Locad built something genuinely hard: a single platform that syncs inventory across Shopify, Shopee, Lazada, Amazon, and TikTok Shop, then routes fulfilment through a partner warehouse network across six countries. <strong>The product exists. The problem is the market doesn't know how to talk about it yet.</strong> This is how I'd fix that.
+  </p>
+
+  <div class="c-badge">
+    <span class="c-badge-dot"></span>
+    Live Proof of Work &middot; Bhanu Kumar
+  </div>
+
+  <div class="c-meta">
+    <div class="c-stat">
+      <div class="c-stat-n">300<span class="s-col">+</span></div>
+      <div class="c-stat-l">Brands served across SEA &amp; Australia</div>
+    </div>
+    <div class="c-stat">
+      <div class="c-stat-n">6<span class="s-col">+</span></div>
+      <div class="c-stat-l">Markets &amp; expanding (UAE, USA next)</div>
+    </div>
+    <div class="c-stat">
+      <div class="c-stat-n">99<span class="s-col">%</span></div>
+      <div class="c-stat-l">Same-day order fulfilment rate</div>
+    </div>
+    <div class="c-stat">
+      <div class="c-stat-n">90<span class="s-col">min</span></div>
+      <div class="c-stat-l">Average dispatch time for brands</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- 01: MESSAGING AUDIT -->
+<section id="audit">
+  <div class="wrap">
+    <div class="sec-ey reveal">
+      <span class="sec-num">Part 01</span>
+      <div class="sec-nm">Messaging <span class="a">Audit</span></div>
+      <div class="divl"></div>
+    </div>
+
+    <div class="audit-tabs reveal" role="tablist">
+      <button class="tbtn on" onclick="swTab('home',this)">Homepage</button>
+      <button class="tbtn" onclick="swTab('pos',this)">Positioning</button>
+      <button class="tbtn" onclick="swTab('partner',this)">Partner Narrative</button>
+    </div>
+
+    <!-- TAB: Homepage -->
+    <div class="apanel on" id="ap-home">
+      <div class="audit-card reveal">
+        <div class="audit-row">
+          <div class="abox">
+            <div class="abox-label" style="color:#d64a3a;"><span class="dot dot-red"></span>What's being said now</div>
+            <h4>"Locad is the logistics engine for e-commerce brands"</h4>
+            <p>The homepage leads with a metaphor without explaining what the engine actually does. A first-time visitor from Shopee or Amazon Seller Central doesn't immediately know if this is shipping software, a warehouse, or an aggregator. The phrase "logistics engine" is doing too much heavy lifting.</p>
+          </div>
+          <div class="abox-fix">
+            <div class="abox-label"><span class="dot dot-loc"></span>What it should say</div>
+            <h4>"One platform. Every sales channel. Fulfilment across six countries."</h4>
+            <p>Lead with the outcome, not the metaphor. The real hook is that Locad connects all your storefronts to one inventory pool and then handles the physical part across six countries without you managing six separate 3PL relationships. That's the thing worth leading with.</p>
+          </div>
+        </div>
+        <div class="audit-row">
+          <div class="abox">
+            <div class="abox-label" style="color:#d64a3a;"><span class="dot dot-red"></span>The missing proof point</div>
+            <h4>The 99% same-day fulfilment rate is buried</h4>
+            <p>This stat is extraordinary. A 99% same-day fulfilment rate in Southeast Asian logistics is near-impossible to achieve consistently. It belongs above the fold, not in a testimonial block. Right now it takes four clicks to find it.</p>
+          </div>
+          <div class="abox-grn">
+            <div class="abox-label"><span class="dot dot-grn"></span>Quick win</div>
+            <h4>Let the number lead the story</h4>
+            <p>Move the fulfilment rate and average dispatch time into the hero. Pair it with a real brand name and country. Specificity converts: "95% of our shipments dispatched within 90 minutes" reads as a promise, not a claim.</p>
+          </div>
+        </div>
+        <div class="verdict-bar">
+          <div class="verdict-icon vi-loc">&#9650;</div>
+          <p><strong>Overall verdict:</strong> Locad's homepage treats the product like a known brand. It isn't one yet in most of the markets it's expanding into (UAE, USA, India). The copy assumes familiarity that most visitors won't have. Fix: lead with the problem the brand is solving ("You're selling on five channels. Your inventory isn't."), then introduce Locad as the answer.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: Positioning -->
+    <div class="apanel" id="ap-pos">
+      <div class="audit-card reveal">
+        <div class="audit-row">
+          <div class="abox">
+            <div class="abox-label" style="color:#d64a3a;"><span class="dot dot-red"></span>The category problem</div>
+            <h4>Locad doesn't own a category yet</h4>
+            <p>"Cloud Supply Chain as a Service" is accurate but it's a mouthful that logistics buyers don't search for. Competitors like ShipBob, Ware2Go, and regional 3PLs describe themselves in simpler terms. Locad needs a category frame that it can own, not share.</p>
+          </div>
+          <div class="abox-fix">
+            <div class="abox-label"><span class="dot dot-loc"></span>The opportunity</div>
+            <h4>Own "distributed fulfilment for cross-border brands"</h4>
+            <p>No single competitor in APAC does what Locad does at the same breadth: multi-channel sync, cross-border routing, and AI-driven inventory allocation, all on one dashboard. The category to own is "cross-border fulfilment infrastructure." It's specific, searchable, and Locad is already living it.</p>
+          </div>
+        </div>
+        <div class="audit-row">
+          <div class="abox">
+            <div class="abox-label" style="color:#d64a3a;"><span class="dot dot-red"></span>Grow Global, Go Local</div>
+            <h4>Great internal strategy, weak external narrative</h4>
+            <p>The "Grow Global, Go Local" strategy is smart positioning for the Pre-Series B but it doesn't translate into a buyer-facing story yet. A brand in Manila expanding to Dubai doesn't see this phrase and immediately understand what Locad does for them operationally.</p>
+          </div>
+          <div class="abox-grn">
+            <div class="abox-label"><span class="dot dot-grn"></span>How to fix it</div>
+            <h4>Turn the strategy into a buyer promise</h4>
+            <p>Reframe as: "Enter a new market without starting from scratch. Locad's local warehouse network in UAE, Australia, and across SEA means you stock inventory close to customers before you have a local team." That's Grow Global, Go Local made tangible.</p>
+          </div>
+        </div>
+        <div class="verdict-bar">
+          <div class="verdict-icon vi-loc">&#9650;</div>
+          <p><strong>Overall verdict:</strong> Locad is in the middle of a strategic transition from regional 3PL to global fulfilment infrastructure. The messaging hasn't caught up with the ambition. The expansion into UAE and USA is the biggest positioning opportunity the company has had since launch. Nail the cross-border story now, before competitors fill the frame.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: Partner Narrative -->
+    <div class="apanel" id="ap-partner">
+      <div class="audit-card reveal">
+        <div class="audit-row">
+          <div class="abox">
+            <div class="abox-label" style="color:#d64a3a;"><span class="dot dot-red"></span>What partners currently see</div>
+            <h4>Warehouse partners are pitched on volume, not vision</h4>
+            <p>Right now, Locad's partner-facing communication is transactional. "Join our network, get more orders" is a fine starting point but it doesn't explain why a warehouse in Cebu or Melbourne should prefer Locad's platform over working with brands directly.</p>
+          </div>
+          <div class="abox-fix">
+            <div class="abox-label"><span class="dot dot-loc"></span>The better pitch</div>
+            <h4>You focus on operations. We bring the brands.</h4>
+            <p>The value proposition for a warehouse partner is simpler than it sounds: Locad handles brand acquisition, sales channel integrations, and customer experience. The warehouse just needs to fulfil. Locad turns a fragmented, brand-by-brand relationship into a single, managed integration.</p>
+          </div>
+        </div>
+        <div class="audit-row">
+          <div class="abox">
+            <div class="abox-label" style="color:#d64a3a;"><span class="dot dot-red"></span>The NPS gap</div>
+            <h4>Warehouse NPS isn't measured the same way brand NPS is</h4>
+            <p>Brands get polished onboarding flows, dashboards, and tracking. The same investment in partner experience doesn't appear to exist at the same level yet. A partner with a bad Control Tower experience will underperform, and that shows up as a brand NRR problem.</p>
+          </div>
+          <div class="abox-grn">
+            <div class="abox-label"><span class="dot dot-grn"></span>The fix</div>
+            <h4>Build a partner success playbook, not just a partner portal</h4>
+            <p>The partner narrative should lead with "here's what a high-performing Locad warehouse looks like and what you get when you hit those metrics." Performance-linked incentives plus transparent dashboards closes the loop between warehouse quality and brand satisfaction.</p>
+          </div>
+        </div>
+        <div class="verdict-bar">
+          <div class="verdict-icon vi-loc">&#9650;</div>
+          <p><strong>Overall verdict:</strong> The partner network is Locad's physical moat. The brand story can be copied; the warehouse relationships and regional presence can't be replicated quickly. The partner narrative needs to reflect that, because if warehouses don't feel invested in Locad's growth, the physical infrastructure advantage disappears.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- 02: GTM BRIEF -->
+<section id="gtm">
+  <div class="wrap">
+    <div class="sec-ey reveal">
+      <span class="sec-num">Part 02</span>
+      <div class="sec-nm">GTM <span class="a">Brief</span></div>
+      <div class="divl"></div>
+    </div>
+
+    <div class="gtm-grid reveal">
+
+      <div class="gtm-card gtm-full">
+        <div class="gtm-tag">Launch Context</div>
+        <h3>The "Grow Global, Go Local" expansion into UAE and USA is the biggest GTM moment Locad has had since Series A.</h3>
+        <p>Brands in SEA already know Locad. Brands in UAE and the USA don't. They have established 3PL relationships with ShipBob, Flexport, Aramex, and regional providers. Locad needs a GTM narrative that makes the switch feel like an upgrade, not a risk.</p>
+      </div>
+
+      <div class="gtm-card">
+        <div class="gtm-tag">Target Segment</div>
+        <h3>DTC brands scaling into a second geography</h3>
+        <p>The highest-value prospect is a brand that's proven in one market (say, a skincare brand doing well in Singapore) and wants to enter Australia or UAE without standing up a new 3PL from scratch.</p>
+        <ul>
+          <li>Already on Shopify or has a multichannel Shopee + Lazada setup</li>
+          <li>0 to 3 person ops team; logistics not their core competency</li>
+          <li>Hit a wall on delivery speed in a second market</li>
+          <li>Wants real-time inventory visibility, not weekly reports</li>
+        </ul>
+      </div>
+
+      <div class="gtm-card">
+        <div class="gtm-tag">Why Now</div>
+        <h3>SEA e-commerce is projected to hit $230B by 2025. The fulfilment infrastructure is still catching up.</h3>
+        <p>Most brands scaling out of APAC hit the same wall: their SEA 3PL doesn't operate in UAE, and their UAE carrier doesn't sync with their Shopee storefront. Locad's cross-border infrastructure closes exactly that gap.</p>
+        <ul>
+          <li>APAC e-commerce logistics growing at 22.6% CAGR through 2032</li>
+          <li>Most SEA brands still run fulfilment on spreadsheets across markets</li>
+          <li>UAE e-commerce growing rapidly; logistics infrastructure lagging</li>
+        </ul>
+      </div>
+
+      <div class="gtm-card">
+        <div class="gtm-tag">Channel Strategy</div>
+        <h3>Where to spend attention in the first 90 days of market entry</h3>
+        <ul>
+          <li><strong>Thought leadership:</strong> Founder-led content on cross-border logistics friction. Not "Locad is great." More "here's what actually happens when a UAE brand tries to fulfil in Singapore."</li>
+          <li><strong>E-commerce platform partnerships:</strong> Shopify APAC, TikTok Shop, Lazada, Shopee partner directories. This is where the buyer already is.</li>
+          <li><strong>Case study engine:</strong> One strong 1-pager per market with real numbers, real brand name, real before-and-after dispatch times.</li>
+          <li><strong>Events:</strong> Seamless MENA, Shoptalk APAC. Not for leads, for category education.</li>
+        </ul>
+      </div>
+
+      <div class="gtm-card">
+        <div class="gtm-tag">Competitive Frame</div>
+        <h3>Don't compete with 3PLs. Compete with the status quo.</h3>
+        <p>The real competitor isn't ShipBob or Aramex. It's the brand's current setup: one 3PL per country, three logins, weekly inventory reconciliation in a spreadsheet, and a customer service team fielding "where is my order" emails at 2am. <strong>That</strong> is what Locad replaces.</p>
+      </div>
+
+      <div class="gtm-card">
+        <div class="gtm-tag gtm-tag-grn">Success Metrics</div>
+        <h3>How to know if the GTM is working</h3>
+        <div class="metrics-row">
+          <div class="met"><div class="met-n">60<span class="su">d</span></div><div class="met-l">Time to first case study in new market</div></div>
+          <div class="met"><div class="met-n">NRR</div><div class="met-l">Net revenue retention across cohorts</div></div>
+          <div class="met"><div class="met-n">CAC</div><div class="met-l">By channel, tracked from first touch</div></div>
+          <div class="met"><div class="met-n">TAT</div><div class="met-l">Sales cycle length vs 90-day benchmark</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- 03: BUYER PERSONAS -->
+<section id="personas">
+  <div class="wrap">
+    <div class="sec-ey reveal">
+      <span class="sec-num">Part 03</span>
+      <div class="sec-nm">Buyer <span class="a">Messaging</span></div>
+      <div class="divl"></div>
+    </div>
+
+    <div class="p-layout reveal">
+      <div class="persona-tabs">
+        <div class="ptab on" onclick="swBuyer('dtc',this)">
+          <div class="ptab-name">DTC Brand Founder</div>
+          <div class="ptab-role">Scaling from 1 to 3 markets</div>
+        </div>
+        <div class="ptab" onclick="swBuyer('ops',this)">
+          <div class="ptab-name">Head of E-Commerce / Ops</div>
+          <div class="ptab-role">Owns the fulfilment stack</div>
+        </div>
+        <div class="ptab" onclick="swBuyer('platform',this)">
+          <div class="ptab-name">Marketplace / Platform Partner</div>
+          <div class="ptab-role">Shopify, TikTok Shop, etc.</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="p-output on" id="p-output">
+          <span class="p-tag" id="p-tag">Buyer: DTC Brand Founder</span>
+          <div class="p-hed" id="p-hed">You built the brand. You shouldn't have to build the logistics operation too.</div>
+          <div class="p-body" id="p-body">Every founder scaling a DTC brand eventually hits the same moment: an order goes missing in a new market, a carrier goes down during 11.11, and suddenly you're the logistics manager instead of the CEO. <strong>Locad's Control Tower gives you real-time visibility across every warehouse and sales channel, so when something goes wrong, you see it before your customer does.</strong> You get a network of vetted warehouses already set up in SEA, Australia, and now UAE. No new 3PL contracts. No new courier negotiations. One integration, and you're fulfilling in six countries.</div>
+        </div>
+        <div class="p-prompt" id="p-prompt" style="display:none;">Select a buyer type to see tailored messaging.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 04: COPY WORK -->
+<section id="copy">
+  <div class="wrap">
+    <div class="sec-ey reveal">
+      <span class="sec-num">Part 04</span>
+      <div class="sec-nm">Copy <span class="a">Work</span></div>
+      <div class="divl"></div>
+    </div>
+
+    <!-- COPY 1 -->
+    <div class="cex reveal">
+      <div class="cex-top">
+        <span class="cex-ch">Website &nbsp;/&nbsp; Homepage Hero Rewrite</span>
+        <span class="cbadge web">Web Copy</span>
+      </div>
+      <div class="cex-body">
+        <div class="ched">Your products are in one warehouse. Your customers are in six countries. Something has to give.</div>
+        <div class="ctxt">Locad syncs your inventory across every sales channel you run on, then routes each order to the closest warehouse in your network automatically. The result: faster delivery, lower shipping costs, and an ops team that isn't spending half its day reconciling stock levels across three spreadsheets. Most brands that switch see their average dispatch time drop to under 90 minutes. The ones that don't switch usually discover this after a bad peak season.</div>
+        <div class="cwhy"><strong>Why this works:</strong> The current hero assumes the visitor already understands what a "logistics engine" is. This version opens with a tension every multi-market brand feels viscerally: the gap between where stock lives and where customers are. It then resolves the tension in specific, operational terms rather than abstract product language. The last sentence plants urgency without sounding like a threat.</div>
+      </div>
+    </div>
+
+    <!-- COPY 2 -->
+    <div class="cex reveal">
+      <div class="cex-top">
+        <span class="cex-ch">GTM Narrative &nbsp;/&nbsp; UAE Market Entry Email</span>
+        <span class="cbadge gtm">GTM</span>
+      </div>
+      <div class="cex-body">
+        <div class="ched">Most brands entering UAE spend six months finding a 3PL. We cut that to six days.</div>
+        <div class="ctxt">Here's what the usual path looks like: you identify UAE as a growth market, spend weeks evaluating local 3PLs, negotiate rates in a currency you're not used to, set up a new WMS integration, and push your launch date back by a quarter. We know because our brands used to go through the same process before we opened UAE fulfilment. Now they connect Locad once, flag UAE as an active market in the Control Tower, and start fulfilling. Local warehouses. Local carriers. Duties and customs docs handled. Your existing Shopify or Shopee setup doesn't change.</div>
+        <div class="cwhy"><strong>Why this works:</strong> The UAE market entry is Locad's most important GTM moment right now. This email leads with the time comparison (six months versus six days) which is specific enough to be credible and dramatic enough to stop the scroll. It then walks the prospect through exactly the pain they'd experience without Locad, step by step, before revealing the contrast. It closes on the fact that their existing tech stack doesn't need to change, which removes the biggest objection in 3PL switches.</div>
+      </div>
+    </div>
+
+    <!-- COPY 3 -->
+    <div class="cex reveal">
+      <div class="cex-top">
+        <span class="cex-ch">Sales Enablement &nbsp;/&nbsp; Competitive Objection Card vs ShipBob</span>
+        <span class="cbadge sales">Enablement</span>
+      </div>
+      <div class="cex-body">
+        <div class="ched">When they say "we're already using ShipBob for our US fulfilment"</div>
+        <div class="ctxt">Don't argue with it. Validate it, then ask one question: "That makes sense, ShipBob is solid for US domestic. The question is what happens when you want to fulfil the same order in Singapore or UAE. How are you handling that right now?" Nine times out of ten, the answer is some combination of a separate 3PL, a carrier they found on Google, and a lot of manual coordination. That's the gap. ShipBob doesn't close it. Locad does. The conversation sells itself once the problem is visible.</div>
+        <div class="cwhy"><strong>Why this works:</strong> The instinct when a prospect names a competitor is to list your advantages. That triggers defensiveness. This card tells the rep to agree first, then open one specific gap with a question instead of a claim. The question is narrow enough to feel like experience, not a script. And the answer the prospect gives is almost always more persuasive than anything the rep could say themselves.</div>
+      </div>
+    </div>
+
+    <!-- COPY 4 -->
+    <div class="cex reveal">
+      <div class="cex-top">
+        <span class="cex-ch">Partner Enablement &nbsp;/&nbsp; Warehouse Partner Onboarding Message</span>
+        <span class="cbadge sales">Partner</span>
+      </div>
+      <div class="cex-body">
+        <div class="ched">You run the warehouse. We run the complexity.</div>
+        <div class="ctxt">As a Locad warehouse partner, you're not managing relationships with 30 individual brands. You're managing one integration with us, and we handle everything upstream: brand onboarding, sales channel connections, order routing, and customer communications. Your job is to pick, pack, and ship. Ours is to make sure the orders keep coming, the brands are happy, and the performance data is transparent enough that you always know exactly where you stand. High-performing partners get access to new brand allocations first. The metrics that matter are pick accuracy, dispatch time, and damage rate. We'll help you track all three.</div>
+        <div class="cwhy"><strong>Why this works:</strong> The current partner pitch is essentially "join our network." This version explains the operating model clearly and sets expectations on both sides. It also introduces a performance-linked benefit (priority brand allocation) without being vague about what performance means. Partners who understand exactly what they're measured on perform better, and better-performing partners are the physical moat that makes Locad's brand promise real.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- 05: OTHER WORK -->
+<section id="work" style="border-bottom:none;">
+  <div class="wrap">
+    <div class="sec-ey reveal">
+      <span class="sec-num">Part 05</span>
+      <div class="sec-nm">Other <span class="a">Work</span></div>
+      <div class="divl"></div>
+    </div>
+    <div class="wgrid reveal">
+      <a href="https://bhanuexcalibur.github.io/Shippo/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">Full PoW &middot; Shipping / Logistics</div>
+        <h4>Shippo</h4>
+        <p>Messaging audit, GTM brief, and buyer-segmented copy for Shippo's multi-carrier platform. The structural overlap with Locad is significant: both serve e-commerce brands with a shipping infrastructure product that has three distinct buyer types. The competitive battlecard format in this PoW maps directly to what Locad's sales team needs for UAE and USA entry.</p>
+        <span class="warr">&rarr;</span>
+      </a>
+      <a href="https://bhanuexcalibur.github.io/Canonical/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">Full PoW &middot; B2B Infrastructure</div>
+        <h4>Canonical</h4>
+        <p>Full messaging audit and buyer-specific copy for an infrastructure product with three completely different audiences. The challenge is the same Locad faces: one product, multiple buyer mental models, all needing different entry points into the same story. Closest structural parallel to this PoW in terms of complexity.</p>
+        <span class="warr">&rarr;</span>
+      </a>
+      <a href="https://bhanuexcalibur.github.io/Boundless-PoW/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">Messaging Audit &middot; API product</div>
+        <h4>Boundless</h4>
+        <p>Three-buyer messaging rewrite for a compliance infrastructure product sold to both technical and non-technical buyers simultaneously. Directly relevant to Locad's challenge of selling to a DTC founder (emotional, outcome-driven) and a Head of E-Commerce (operational, data-driven) with the same product.</p>
+        <span class="warr">&rarr;</span>
+      </a>
+      <a href="https://bhanuexcalibur.github.io/Stripe/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">Full PoW &middot; Payments Infrastructure</div>
+        <h4>Stripe</h4>
+        <p>Pricing narrative audit and GTM brief for Stripe's market expansion. Relevant here because the cross-border infrastructure expansion problem (how do you enter a market where you're unknown, against entrenched local players?) is exactly the problem Locad is solving in UAE and the US right now.</p>
+        <span class="warr">&rarr;</span>
+      </a>
+      <a href="https://bhanuexcalibur.github.io/RelayFi_PoW/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">Full PoW &middot; SMB Fintech</div>
+        <h4>Relay Financial</h4>
+        <p>Full product marketing PoW covering messaging audit, GTM brief, persona mapping, and copy across multiple buyer types. Similar scope and format to this page. Shows how I build a complete GTM framework from audit to execution, not just individual copy assets.</p>
+        <span class="warr">&rarr;</span>
+      </a>
+      <a href="https://bhanuexcalibur.github.io/Revolut-Used-Gone-Campaign/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">Campaign Strategy &middot; Creative Platform</div>
+        <h4>Revolut Already Gone Campaign</h4>
+        <p>Full creative platform from a single product insight through to OOH and in-product activation. Shows how I move from positioning into execution across channels. Relevant here for the GTM campaign work Locad needs as it enters new geographies where brand recognition is zero.</p>
+        <span class="warr">&rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNATURE -->
+<div class="wrap">
+  <div class="sig reveal">
+    <div>
+      <div class="sig-name">Bhanu <span>Kumar</span></div>
+      <div class="sig-det">
+        <a href="mailto:bhanukumar0902@gmail.com">bhanukumar0902@gmail.com</a><br>
+        <a href="https://linkedin.com/in/bhanuexcalibur" target="_blank" rel="noopener">linkedin.com/in/bhanuexcalibur</a> &nbsp;&middot;&nbsp; <a href="https://x.com/excaliburbhanu" target="_blank" rel="noopener">@excaliburbhanu</a>
+      </div>
+    </div>
+    <div class="sig-btns">
+      <a class="sbtn pri" href="mailto:bhanukumar0902@gmail.com">
+        Get in touch
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2.5 6.5h8M7.5 3.5l3 3-3 3" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="sbtn ghost" href="https://drive.google.com/file/d/1fRFhv9tG4AFeh515A3xS1qSc0Vf2FMme/view" target="_blank" rel="noopener">Full resume &rarr;</a>
+    </div>
+  </div>
+</div>
+
+<script>
+/* Mobile nav */
+function toggleMob(){
+  document.getElementById('mob').classList.toggle('open');
+  document.getElementById('hbg').classList.toggle('open');
+}
+function closeMob(){
+  document.getElementById('mob').classList.remove('open');
+  document.getElementById('hbg').classList.remove('open');
+}
+
+/* Audit tabs */
+function swTab(id, btn){
+  document.querySelectorAll('.apanel').forEach(function(p){ p.classList.remove('on'); });
+  document.querySelectorAll('.tbtn').forEach(function(b){ b.classList.remove('on'); });
+  document.getElementById('ap-'+id).classList.add('on');
+  btn.classList.add('on');
+}
+
+/* Persona switcher */
+var buyers = {
+  dtc: {
+    tag: 'Buyer: DTC Brand Founder',
+    hed: "You built the brand. You shouldn't have to build the logistics operation too.",
+    body: "Every founder scaling a DTC brand eventually hits the same moment: an order goes missing in a new market, a carrier goes down during 11.11, and suddenly you're the logistics manager instead of the CEO. <strong>Locad's Control Tower gives you real-time visibility across every warehouse and sales channel, so when something goes wrong, you see it before your customer does.</strong> You get a network of vetted warehouses already set up in SEA, Australia, and now UAE. No new 3PL contracts. No new courier negotiations. One integration, and you're fulfilling in six countries."
+  },
+  ops: {
+    tag: 'Buyer: Head of E-Commerce / Ops',
+    hed: "When your order volume doubles, your ops overhead shouldn't double with it.",
+    body: "At scale, the problem isn't whether you can fulfil. It's whether your fulfilment operation breaks in ways you can't see in advance. <strong>Locad's Control Tower surfaces inventory health, carrier performance, and order status across all your channels and warehouses in one view.</strong> If a carrier is underperforming in one region, you see it before it shows up in your customer satisfaction scores. If a warehouse is running low on a high-velocity SKU, you know before you're out of stock. The platform connects to Shopify, Shopee, Lazada, Amazon, and TikTok Shop. You don't change anything on your storefront side. Locad handles the routing."
+  },
+  platform: {
+    tag: 'Buyer: Marketplace / Platform Partner',
+    hed: "Your merchants need fulfilment. Locad makes it a native experience inside your platform.",
+    body: "When a merchant on your platform can't get their logistics sorted, they blame your platform, not their 3PL. <strong>Locad integrates directly into your marketplace or e-commerce platform, so merchants can activate fulfilment without leaving your ecosystem.</strong> They get access to the same multi-country warehouse network, real-time tracking, and AI-driven inventory allocation that Locad's 300+ brand customers use. You get a fulfilment solution that increases merchant retention and reduces the operational burden on your support team. The integration is built to embed, not bolt on."
+  }
+};
+
+function swBuyer(type, card){
+  document.querySelectorAll('.ptab').forEach(function(c){ c.classList.remove('on'); });
+  card.classList.add('on');
+  var d = buyers[type];
+  document.getElementById('p-tag').textContent = d.tag;
+  document.getElementById('p-hed').textContent = d.hed;
+  document.getElementById('p-body').innerHTML = d.body;
+  var out = document.getElementById('p-output');
+  out.classList.add('on');
+  out.style.opacity = '0';
+  out.style.transform = 'translateY(8px)';
+  out.style.transition = 'opacity .26s ease, transform .26s ease';
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      out.style.opacity = '1';
+      out.style.transform = 'translateY(0)';
+    });
+  });
+}
+
+/* Reading progress */
+window.addEventListener('scroll', function(){
+  var doc = document.documentElement;
+  var s = doc.scrollTop || document.body.scrollTop;
+  var t = doc.scrollHeight - doc.clientHeight;
+  document.getElementById('rbar').style.width = (t > 0 ? (s/t)*100 : 0) + '%';
+});
+
+/* Scroll reveal */
+if('IntersectionObserver' in window){
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); }
+    });
+  },{threshold:0.05,rootMargin:'0px 0px -12px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ obs.observe(el); });
+} else {
+  document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+}
+window.addEventListener('load', function(){
+  document.querySelectorAll('.reveal').forEach(function(el){
+    if(el.getBoundingClientRect().top < window.innerHeight){ el.classList.add('in'); }
+  });
+});
+</script>
+</body>
+</html>
